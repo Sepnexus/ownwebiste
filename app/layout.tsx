@@ -51,6 +51,8 @@ export const metadata: Metadata = {
     siteName: "Sepnexus",
     type: "website",
   },
+  twitter: { card: "summary" },
+  robots: { index: true, follow: true },
   icons: {
     icon: "/assets/sepnexus-mark.png",
   },

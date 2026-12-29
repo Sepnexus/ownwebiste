@@ -4,6 +4,8 @@ import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
+import JsonLd from "@/components/site/JsonLd";
+import { BUSINESS } from "@/lib/business";
 
 export const metadata: Metadata = {
   title: { absolute: "Sepnexus — AI agents that work your pipeline" },
@@ -12,11 +14,59 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const SITE = `https://${BUSINESS.website}`;
+
+const OFFERS: [name: string, description: string][] = [
+  ["AI agents for real estate investors (Estate 360)", "AI texting and calling agents that reply to seller leads, qualify them, book appointments and log to the CRM."],
+  ["AI calling bots and voice agents", "Outbound and inbound AI voice agents that hold real conversations, qualify leads and book appointments."],
+  ["AI automation and follow-up", "SMS and email follow-up, AI reply sorting, booking and CRM updates in GoHighLevel and n8n."],
+  ["CRM setup and integration", "GoHighLevel, HubSpot and Close setup, pipelines, automations and two-way sync between systems."],
+  ["Custom dashboards and KPI reporting", "Dashboards for leads, marketing spend, offers, contracts and revenue."],
+  ["Real estate deal tools", "Comps and ARV, AI repair estimates and offer calculators."],
+  ["Managed n8n and app hosting", "Hosting with SSL, backups, monitoring and patches."],
+  ["Custom web apps and portals", "Partner portals, hiring portals, client dashboards and SaaS products."],
+  ["Video editing", "Video editing for marketing and social content."],
+];
+
+// Who we are and what we sell, in the form search and AI answer engines read.
+const ORG = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": `${SITE}/#organization`,
+  name: "Sepnexus",
+  legalName: BUSINESS.legalName,
+  url: SITE,
+  logo: `${SITE}/assets/sepnexus-mark.png`,
+  image: `${SITE}/assets/sepnexus-stacked.png`,
+  foundingDate: "2024",
+  description:
+    "Sepnexus builds AI agents, AI calling bots, automation, CRM setups, custom dashboards and software for real estate investors and growing businesses in the United States and worldwide.",
+  address: { "@type": "PostalAddress", addressLocality: BUSINESS.address.city, addressCountry: "IN" },
+  areaServed: [{ "@type": "Country", name: "United States" }, "Worldwide"],
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", url: `${SITE}/contact`, areaServed: "US", availableLanguage: "English" },
+  knowsAbout: OFFERS.map(([name]) => name),
+  makesOffer: OFFERS.map(([name, description]) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, description, areaServed: "US", provider: { "@id": `${SITE}/#organization` } },
+  })),
+};
+
+const WEBSITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  url: SITE,
+  name: "Sepnexus",
+  publisher: { "@id": `${SITE}/#organization` },
+};
+
 // Ported from the Claude Design file Main.dc.html. Markup, classes and wording
 // match the design exactly; styles live in styles/site/home.css.
 export default function Home() {
   return (
     <SiteShell page="home">
+      <JsonLd data={ORG} />
+      <JsonLd data={WEBSITE} />
       <SiteNav variant="home" />
       <main id="main">
         {/* HERO */}

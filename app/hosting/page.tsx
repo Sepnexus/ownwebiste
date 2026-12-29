@@ -3,6 +3,14 @@ import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
+import Faq, { type FaqItem } from "@/components/site/Faq";
+
+const FAQ: FaqItem[] = [
+  { q: "Can you host workflows we already built?", a: "Yes. We host the systems we build and the automations, agents, dashboards and apps you already have." },
+  { q: "Your servers or ours?", a: "Either. Most clients run on our managed servers, but we can operate n8n and apps on your own infrastructure." },
+  { q: "What happens when something breaks?", a: "Monitoring alerts reach us first. We investigate and fix it — usually before your customers notice anything." },
+  { q: "How is hosting billed?", a: "As a simple subscription, monthly or yearly, in USD." },
+];
 
 export const metadata: Metadata = {
   title: "Managed hosting",
@@ -477,52 +485,7 @@ export default function HostingPage() {
                 Hosting, answered.
               </h2>
             </div>
-            <div className="faq rv">
-              <details open>
-                <summary>
-                  Can you host workflows we already built?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  Yes. We host the systems we build and the automations, agents, dashboards and apps you already have.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  Your servers or ours?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  Either. Most clients run on our managed servers, but we can operate n8n and apps on your own infrastructure.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  What happens when something breaks?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  Monitoring alerts reach us first. We investigate and fix it — usually before your customers notice anything.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  How is hosting billed?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  As a simple subscription, monthly or yearly, in USD.
-                </p>
-              </details>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         {/* CTA */}

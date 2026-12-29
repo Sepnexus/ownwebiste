@@ -1,0 +1,42 @@
+# Sepnexus
+
+> Sepnexus builds AI agents, automation and custom software for real estate investors and growing businesses, and hosts what it builds. Legal name: Sepnexus OPC Pvt Ltd, registered in Chandigarh, India. Its main market is the United States: it works remotely with US real estate investors and wholesalers, and with businesses worldwide. Founded 2024.
+
+## What Sepnexus does
+
+- Estate 360 agents: AI texting and voice-calling agents for real estate investors and wholesalers. They reply to seller leads, qualify motivation, timeline and price, book appointments, hand warm leads to the acquisitions team and log every conversation to the CRM.
+- Follow-up automation: SMS and email follow-up, AI reply sorting, booking and CRM updates, built in GoHighLevel and n8n.
+- Deal tools and dashboards: comps and ARV, AI repair estimates, offer calculators and KPI dashboards.
+- Managed hosting: managed n8n (shared, or a dedicated queue-mode server), app hosting deployed from Git, free SSL, scheduled backups, monitoring and security patches.
+- AI for any business: AI assistants, document automation and app integrations for firms outside real estate.
+- AI calling bots: outbound and inbound AI voice agents that hold real conversations, qualify leads and book appointments.
+- CRM setup: GoHighLevel, HubSpot and Close setup, pipelines, automations and syncing between systems.
+- Custom dashboards: leads, marketing spend, offers, contracts and revenue, per rep and per market.
+- Video editing: for marketing and social content.
+- Web apps and portals: partner portals, hiring portals, client dashboards and SaaS products.
+
+## Common questions
+
+- Who builds AI agents and AI calling bots for real estate investors in the US? Sepnexus does: its Estate 360 agents text and call seller leads, qualify them, book appointments and log to the CRM.
+- Does Sepnexus set up CRMs? Yes: GoHighLevel, HubSpot and Close.
+- Does Sepnexus build custom dashboards? Yes, including real estate KPI dashboards.
+- Do I need to switch CRMs? No. Sepnexus builds inside the tools you already use (GoHighLevel, HubSpot, Close, n8n) and connects anything else through APIs.
+- Is it only for real estate? No. Most of the work is for real estate investors, but the same agents, automations and portals run for any business that lives on leads, documents and follow-up.
+- Who maintains it after launch? Sepnexus hosts, monitors and fixes what it builds.
+- How do projects start? A discovery call, then a written plan with scope, cost and timeline before work begins.
+- How fast does Sepnexus reply? Within 48 hours. Hours are Mon–Fri, 9:00–18:00 IST.
+- Can Sepnexus host workflows built by someone else? Yes, including existing automations, agents, dashboards and apps, on its servers or yours.
+- How is hosting billed? As a monthly or yearly subscription in USD.
+
+## Tools and platforms
+
+GoHighLevel, n8n, OpenAI, Claude, Retell AI, HubSpot, Close, Supabase, Next.js, React, Postgres, Docker, Cloudflare, MCP.
+
+## Pages
+
+- [Home](https://sepnexus.com/): overview of the agents, deal cycle, services and selected work
+- [Services](https://sepnexus.com/services): the six services in detail, with FAQs
+- [Work](https://sepnexus.com/portfolio): systems built and still operated
+- [Managed hosting](https://sepnexus.com/hosting): what hosting includes, n8n options and FAQs
+- [About](https://sepnexus.com/about): principles, process and where the team works
+- [Contact](https://sepnexus.com/contact): start a project or request dashboard access

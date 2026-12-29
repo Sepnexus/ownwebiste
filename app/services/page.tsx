@@ -4,9 +4,23 @@ import Link from "next/link";
 import SiteShell from "@/components/site/SiteShell";
 import SiteNav from "@/components/site/SiteNav";
 import SiteFooter from "@/components/site/SiteFooter";
+import Faq, { type FaqItem } from "@/components/site/Faq";
+
+const FAQ: FaqItem[] = [
+  { q: "Do I need to switch CRMs?", a: "No. We build inside the tools you already use — GoHighLevel, HubSpot, Close, n8n — and connect anything else through APIs." },
+  { q: "Do you work with US real estate investors?", a: "Yes. Most of our clients are real estate investors and wholesalers in the United States. We work remotely and our agents run 24/7 in your time zone." },
+  { q: "Can you build an AI bot that calls and texts my leads?", a: "Yes. We build AI calling and texting agents that reply to new leads in seconds, ask your qualifying questions, book the appointment and log everything to your CRM." },
+  { q: "Do you set up CRMs like GoHighLevel?", a: "Yes. We set up and clean up GoHighLevel, HubSpot and Close: pipelines, automations, follow-up campaigns and syncing between systems." },
+  { q: "Do you build custom dashboards?", a: "Yes. We build custom dashboards for leads, marketing spend, offers, contracts and revenue, per rep and per market." },
+  { q: "Do you offer video editing?", a: "Yes. We edit video for marketing and social content alongside our automation work." },
+  { q: "Is this only for real estate?", a: "Most of our work is for real estate investors, but the same agents, automations and portals run for any business that lives on leads, documents and follow-up." },
+  { q: "Who maintains it after launch?", a: "We do. We host, monitor and fix what we build, and our alerts reach us before they reach you." },
+  { q: "How do projects start?", a: "A discovery call, then a written plan with scope, cost and timeline. We build in short, visible steps so you can see progress." },
+  { q: "How fast will you reply?", a: "Within 48 hours. We take a limited number of projects at a time so each one gets proper attention." },
+];
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Services: AI agents, AI calling bots, CRM setup and dashboards for real estate",
   description:
     "We started with real estate investors. Today we build AI agents, lead follow-up automation, deal tools and business dashboards — and we host every one of them.",
   alternates: { canonical: "/services" },
@@ -1146,63 +1160,7 @@ export default function ServicesPage() {
                 Good to know.
               </h2>
             </div>
-            <div className="faq rv">
-              <details open>
-                <summary>
-                  Do I need to switch CRMs?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  No. We build inside the tools you already use — GoHighLevel, HubSpot, Close, n8n — and connect anything else through APIs.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  Is this only for real estate?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  Most of our work is for real estate investors, but the same agents, automations and portals run for any business that lives on leads, documents and follow-up.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  Who maintains it after launch?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  We do. We host, monitor and fix what we build, and our alerts reach us before they reach you.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  How do projects start?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  A discovery call, then a written plan with scope, cost and timeline. We build in short, visible steps so you can see progress.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  How fast will you reply?
-                  <svg className="ic ic-s" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                </summary>
-                <p>
-                  Within 48 hours. We take a limited number of projects at a time so each one gets proper attention.
-                </p>
-              </details>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         {/* CTA */}

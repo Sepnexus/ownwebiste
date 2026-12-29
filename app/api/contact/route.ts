@@ -82,6 +82,18 @@ export async function POST(req: Request) {
   return Response.json({ ok: true, id: inserted?.id });
 }
 
+/** The form's extra choices (services wanted, current CRM, plan) as lines for the admin email. */
+function metaLines(meta: unknown): string {
+  if (!meta || typeof meta !== "object") return "";
+  return Object.entries(meta as Record<string, unknown>)
+    .filter(([, v]) => v != null && v !== "" && !(Array.isArray(v) && v.length === 0))
+    .map(
+      ([k, v]) =>
+        `<p style="margin:0 0 6px;color:#6b6660;">${escape(k)}: ${escape(Array.isArray(v) ? v.join(", ") : String(v))}</p>`,
+    )
+    .join("");
+}
+
 async function notifyAdmin(c: typeof schema.contacts.$inferSelect) {
   const adminTo = process.env.ADMIN_EMAIL;
   if (!adminTo) return;
@@ -94,6 +106,7 @@ async function notifyAdmin(c: typeof schema.contacts.$inferSelect) {
       ${escape(c.name)} &lt;${escape(c.email)}&gt;
     </h2>
     ${c.company ? `<p style="margin:0 0 12px;color:#6b6660;">Company: ${escape(c.company)}</p>` : ""}
+    ${metaLines(c.metadata)}
     <p style="margin:0 0 16px;color:#2a2520;white-space:pre-wrap;line-height:1.6;">${escape(c.message)}</p>
     <p style="margin:24px 0 0;font-size:12px;color:#98928a;">
       Open in admin: <a href="${process.env.PUBLIC_BASE_URL ?? ""}/admin/contacts/${c.id}">${c.id}</a>

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Sign in",
   description: "Sign in to your Sepnexus dashboard.",
   alternates: { canonical: "/login" },
+  robots: { index: false, follow: false },
 };
 
 function first(v: string | string[] | undefined): string | null {

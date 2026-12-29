@@ -9,7 +9,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/admin", "/dashboard", "/api/", "/subscribe", "/login", "/forgot", "/reset/", "/invite/"],
+      // Sign-in pages are not listed: they carry a noindex tag, which a crawler must be able to read.
+      disallow: ["/admin", "/dashboard", "/api/"],
     },
     sitemap: `${base}/sitemap.xml`,
     host: base,

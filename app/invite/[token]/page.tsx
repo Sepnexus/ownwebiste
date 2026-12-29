@@ -6,7 +6,7 @@ import { peekAuthToken } from "@/lib/auth";
 import AuthLayout, { ACTIONS_ROW as actionsRow, CardHead } from "@/app/login/_components/AuthLayout";
 import AcceptForm from "./_components/AcceptForm";
 
-export const metadata: Metadata = { title: "Accept invite" };
+export const metadata: Metadata = { title: "Accept invite", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function InviteAcceptPage({

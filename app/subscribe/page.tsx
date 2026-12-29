@@ -8,7 +8,7 @@ import Footer from "@/components/sections/Footer";
 import SubscribeForm from "./_components/SubscribeForm";
 import { currencySymbol } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Subscribe" };
+export const metadata: Metadata = { title: "Subscribe", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function SubscribePage({
